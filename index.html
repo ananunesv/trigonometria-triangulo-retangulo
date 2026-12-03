@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometria no Triângulo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a teenager
+   IDEA a page of a squared math notebook: blue pen, red pen, highlighter
+   PICTURE a live right triangle whose angle and size she drags, ratios updating beside it
+   COLOUR white squared paper, navy ink, pen blue, pen red, highlighter yellow
+   TYPE Fredoka for titles, Nunito for text
+   LAYOUT laptop: triangle left 60%, readings right; phone: title, triangle, sliders, readings */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#10141c);--grid:light-dark(#e4eaf6,#1a2130);--ink:light-dark(#17203a,#e8edf7);--mut:light-dark(#4b5774,#aab4c9);--card:light-dark(#ffffff,#161b26);--line:light-dark(#d3dbea,#2b3346);--blue:light-dark(#2156d4,#7fa5ff);--coral:light-dark(#d9432a,#ff8b70);--hi:light-dark(#ffe15c,#6b5600);--ok:light-dark(#1d7a46,#6fd69b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+mark{background:linear-gradient(transparent 52%,var(--hi) 52%);color:inherit;padding:0 2px}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{padding-bottom:12px}
+.lead{font-size:19px;color:var(--mut);margin-top:10px}
+.nav{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.nav a{flex:none;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Nunito,sans-serif;font-weight:800;font-size:15px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;font-weight:800}
+.ctl output{font-family:Fredoka,sans-serif;font-size:20px;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ratio{border-top:1.5px dashed var(--line);padding:10px 0}
+.ratio b{font-family:Fredoka,sans-serif;font-size:19px}
+.ratio .v{font-family:Fredoka,sans-serif;font-size:26px;white-space:nowrap}
+.ratio small{display:block;color:var(--mut);font-size:15px}
+.tip{background:var(--hi);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;margin-top:8px}
+:root[data-theme=dark] .tip{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{color:#fff}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sw{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.f{font-family:Fredoka,sans-serif;font-size:24px;margin:6px 0}
+.f .n{display:inline-block;text-align:center;vertical-align:middle}
+.f .n span{display:block;padding:0 6px}
+.f .n span:first-child{border-bottom:2px solid currentColor}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:18px}
+th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:center}
+th{font-family:Fredoka,sans-serif;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.q{margin-bottom:18px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.q button.right{border-color:var(--ok);color:var(--ok)}
+.q button.wrong{border-color:var(--coral);color:var(--coral)}
+.fb{min-height:1.6em;font-weight:600}
+.next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800}
+:root[data-theme=dark] .btn{color:#0d1220}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0d1220}}
+@media(max-width:860px){.lab,.split{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+@media(max-width:600px){.cols3{grid-template-columns:minmax(0,1fr)}table{font-size:15px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:no-preference){svg .pulse{transition:all .25s}}
+.deriv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.deriv .panel h3{font-size:22px;margin-bottom:10px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:42px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--card);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
+.eq{display:inline-block;font-family:Fredoka,sans-serif;font-size:20px;line-height:1.35;background:color-mix(in srgb,var(--hi) 35%,transparent);border-radius:10px;padding:4px 12px;margin:4px 0;overflow-wrap:anywhere}
+.mini{margin:0 0 12px}
+.mini svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+.ex{border-left:4px solid var(--coral);padding:6px 0 6px 12px;margin-top:10px;color:var(--mut)}
+.ex b{color:var(--ink)}
+.intro{max-width:72ch}
+input[type=number]{font:inherit;font-size:18px;width:5em;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.eqf{display:inline-flex;align-items:center;gap:4px;padding:6px 12px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px}
+.frac>span{padding:0 6px;line-height:1.35;white-space:nowrap}
+.frac>span:first-child{border-bottom:2px solid currentColor}
+.k{color:var(--coral);text-decoration-thickness:2px}
+.bz .panel{border-color:color-mix(in srgb,var(--hi) 70%,var(--line));background:color-mix(in srgb,var(--hi) 12%,var(--card))}
+.bz .panel h3::before{content:"Bizu · ";color:var(--coral)}
+#smDBA[aria-pressed=true],#smDAC[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#semel>.panel:first-child{display:flex;align-items:center}
+.exq{margin-bottom:20px}
+.exrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px;align-items:start}
+.exn{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;background:var(--blue);color:var(--card);border-radius:999px;padding:2px 12px}
+.exo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-weight:600}
+.exh{color:var(--mut);font-size:15px;margin:10px 0 0}
+.extg{margin-top:12px;border-color:var(--blue);color:var(--blue)}
+.extg[aria-expanded=true]{background:var(--blue);color:var(--card)}
+.exfig{background:#fff;border-radius:12px;border:1.5px solid var(--line);padding:8px}
+.exfig svg{width:100%;height:auto;display:block;font-family:Nunito,sans-serif}
+.exfig .fig{min-height:0!important;position:static!important}
+.exgab{border-top:1.5px dashed var(--line);margin-top:16px;padding-top:16px}
+.exgab[hidden]{display:none}
+.exans{background:color-mix(in srgb,var(--ok,#1d7a46) 16%,var(--card));border-radius:12px;padding:10px 14px;font-weight:800;margin-top:10px}
+.exw{border-left:4px solid var(--coral);padding:6px 0 6px 12px;margin-top:12px;color:var(--mut)}
+.exw b{color:var(--ink)}
+@media(max-width:760px){.exrow{grid-template-columns:minmax(0,1fr)}}
+.topbar{position:sticky;top:0;z-index:50;padding:10px max(3vw,10px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tbin{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:6px 6px 6px 12px;box-shadow:0 4px 18px rgb(0 0 0/.06)}
+.tbt{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:19px}
+.tbmark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--card);font-size:20px}
+.tbl{display:flex;gap:4px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:14px;padding:4px}
+.tbl a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--mut);font-weight:800;font-size:15px;padding:9px 16px;border-radius:11px;min-height:42px;transition:background .2s,color .2s}
+.tbl a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tbl a:hover{color:var(--ink)}
+.tbl a.on{background:var(--card);color:var(--blue);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+html{scroll-padding-top:90px}
+@media(max-width:640px){.tbname{display:none}.tbin{padding:5px}.tbl{flex:1}.tbl a{flex:1;justify-content:center;padding:8px 4px;font-size:13.5px;gap:4px}.tbl a svg{width:16px;height:16px}}
+@media(max-width:360px){.tbl a svg{display:none}}
+.xgrid,.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.xhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.xn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--card);font-family:Fredoka,sans-serif;font-weight:600}
+.xsrc{font-size:14px;font-weight:800;color:var(--ok,#1d7a46);border:1.5px solid currentColor;border-radius:999px;padding:1px 10px}
+.xfig{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.xfig svg{width:100%;height:auto;display:block;max-height:300px;font-family:Nunito,sans-serif}
+.xfig .fig{min-height:0!important;position:static!important}
+.fcard h3{font-family:Fredoka,sans-serif;font-size:22px;margin:0 0 10px}
+.frow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;border-top:1.5px dashed var(--line);padding:10px 0}
+.fml{font-family:Fredoka,sans-serif;font-size:20px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.fdesc{color:var(--mut);font-size:15px}
+.ftab{border-collapse:collapse;font-size:16px}
+.ftab td,.ftab th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px}
+.frac>span{padding:0 6px;line-height:1.35;white-space:nowrap}
+.frac>span:first-child{border-bottom:2px solid currentColor}
+@media(max-width:600px){.frow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><nav class="topbar" aria-label="Seções"><div class="tbin"><a class="tbt" href="#conteudo"><span class="tbmark">α</span><span class="tbname">Trigonometria</span></a><div class="tbl"><a href="#conteudo" data-v="trig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>Conteúdo</span></a><a href="#exercicios" data-v="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 7l3 3"/></svg><span>Exercícios</span></a><a href="#formulas" data-v="fo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h3"/></svg><span>Resumo</span></a></div></div></nav><div id="v-co">
+<header class="band top"><div class="wrap">
+  <h1>Trigonometria no triângulo retângulo</h1>
+  <p class="lead">Arraste o ângulo e o tamanho do triângulo. Repare no que muda e no que <mark>não muda</mark>.</p>
+  <nav class="nav" aria-label="Seções">
+    <a href="#lab">Laboratório</a><a href="#lados">Nomes dos lados</a><a href="#razoes">As 3 razões</a><a href="#notaveis">Ângulos notáveis</a><a href="#ciclo">Ciclo trigonométrico</a><a href="#metricas">Relações métricas</a><a href="#porque">De onde vêm as fórmulas</a><a href="#bizus">Bizus extras</a><a href="#exemplos">Exemplos resolvidos</a><a href="#teste">Teste rápido</a>
+  </nav>
+</div></header>
+
+<section class="band" id="lab" style="padding-top:8px"><div class="wrap lab">
+  <div class="panel fig" id="figT" aria-label="Triângulo retângulo interativo"><svg id="svgT" role="img"></svg></div>
+  <div class="panel">
+    <div class="ctl"><label for="ang">Ângulo α <output id="angOut">30°</output></label><input id="ang" type="range" min="10" max="80" step="1" value="30"></div>
+    <div class="ctl"><label for="hip">Tamanho da hipotenusa <output id="hipOut">8,0</output></label><input id="hip" type="range" min="4" max="10" step="0.5" value="8"></div>
+    <div class="chips" aria-label="Ângulos prontos"><button data-a="30">30°</button><button data-a="45">45°</button><button data-a="60">60°</button></div>
+    <div class="ratio" style="display:none"><b>sen α</b> = oposto ÷ hipotenusa<br><span class="v" id="rSen"></span><small id="sSen"></small></div>
+    <div class="ratio" style="display:none"><b>cos α</b> = adjacente ÷ hipotenusa<br><span class="v" id="rCos"></span><small id="sCos"></small></div>
+    <div class="ratio" style="display:none"><b>tg α</b> = oposto ÷ adjacente<br><span class="v" id="rTg"></span><small id="sTg"></small></div>
+    <div class="tip" id="tip" style="display:none">Mexa só no tamanho: os lados mudam, mas sen, cos e tg ficam iguais.</div>
+  </div>
+</div></section>
+
+<section class="band" id="lados"><div class="wrap">
+  <h2>Cada lado tem nome, e o nome depende do ângulo</h2>
+  <p>Primeiro escolha o ângulo que você está olhando (o α). Só depois dê nome aos catetos.</p>
+  <div class="cols3">
+    <div class="panel"><h3><span class="sw" style="background:var(--ink)"></span>Hipotenusa</h3><p>O maior lado. Fica sempre de frente para o ângulo de 90°.</p></div>
+    <div class="panel"><h3><span class="sw" style="background:var(--coral)"></span>Cateto oposto</h3><p>Fica do outro lado do triângulo, de frente para α. Não encosta nele.</p></div>
+    <div class="panel"><h3><span class="sw" style="background:var(--blue)"></span>Cateto adjacente</h3><p>Encosta em α e não é a hipotenusa. "Adjacente" quer dizer "ao lado".</p></div>
+  </div>
+  <p style="margin-top:14px">Se você trocar para o outro ângulo agudo, o oposto e o adjacente <mark>trocam de lugar</mark>. A hipotenusa continua a mesma.</p>
+</div></section>
+
+<section class="band" id="razoes"><div class="wrap split">
+  <div>
+    <h2>As 3 razões: SOH-CAH-TOA</h2>
+    <p>Funciona em português também: as iniciais de oposto, adjacente e hipotenusa são as mesmas do inglês.</p>
+    <p><b>S</b>eno = <b>O</b>posto ÷ <b>H</b>ipotenusa<br><b>C</b>osseno = <b>A</b>djacente ÷ <b>H</b>ipotenusa<br><b>T</b>angente = <b>O</b>posto ÷ <b>A</b>djacente</p>
+    <p>A grande ideia: a razão depende <mark>só do ângulo</mark>, nunca do tamanho do triângulo. Foi isso que você viu no laboratório. Por isso dá para usar a razão de um triângulo pequeno (desenhado no caderno) para descobrir um lado de um triângulo enorme (um prédio, uma montanha).</p>
+  </div>
+  <div class="panel">
+    <div class="f">sen α = <span class="n"><span style="color:var(--coral)">oposto</span><span>hipotenusa</span></span></div>
+    <div class="f">cos α = <span class="n"><span style="color:var(--blue)">adjacente</span><span>hipotenusa</span></span></div>
+    <div class="f">tg α = <span class="n"><span style="color:var(--coral)">oposto</span><span style="color:var(--blue)">adjacente</span></span></div>
+    <p style="margin-top:12px"><b>Como escolher a razão:</b> marque o lado que você sabe e o lado que você quer. A razão que usa esses dois é a certa.</p>
+  </div>
+</div></section>
+
+<section class="band" id="notaveis"><div class="wrap split">
+  <div>
+    <h2>Ângulos notáveis sem decorar</h2>
+    <p>Truque do "1, 2, 3": na linha do seno, escreva √1, √2, √3 e divida por 2. O cosseno é a mesma linha de trás para frente. A tangente é seno ÷ cosseno.</p>
+    <p>Teste no laboratório: aperte 30°, 45° e 60° e compare os números com a tabela.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Razão</th><th>30°</th><th>45°</th><th>60°</th></tr></thead>
+    <tbody>
+      <tr><td>seno</td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr>
+      <tr><td>cosseno</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr>
+      <tr><td>tangente</td><td>√3/3</td><td>1</td><td>√3</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+
+
+<section class="band" id="ciclo"><div class="wrap lab">
+  <div class="panel fig" style="min-height:420px"><svg id="svgC" role="img" aria-label="Ciclo trigonométrico com os eixos do seno, do cosseno e a reta das tangentes"></svg></div>
+  <div class="panel">
+    <h2>Além dos 90°: o ciclo trigonométrico</h2>
+    <p>Coloque o triângulo dentro de um círculo, com o raio como hipotenusa. Girando o raio, o ângulo pode passar de 90°. Os catetos ganham <mark>sinal</mark>: positivo para cima e para a direita, negativo para baixo e para a esquerda.</p>
+    <div class="ctl"><label for="cAng">Ângulo α <output id="cAngOut"></output></label><input id="cAng" type="range" min="0" max="360" step="1" value="150"></div>
+    <div class="ctl" style="display:none"><label for="cRad">Raio (hipotenusa) <output id="cRadOut"></output></label><input id="cRad" type="range" min="1" max="4" step="0.5" value="1"></div>
+    <div class="chips"><button data-c="30">30°</button><button data-c="150">150°</button><button data-c="210">210°</button><button data-c="330">330°</button><button data-c="90">90°</button><button data-c="270">270°</button></div>
+    <div class="ratio"><b>sen α</b> = oposto ÷ hipotenusa<br><span class="v" id="cSen"></span><small id="cSenN"></small></div>
+    <div class="ratio"><b>cos α</b> = adjacente ÷ hipotenusa<br><span class="v" id="cCos"></span><small id="cCosN"></small></div>
+    <div class="ratio"><b>tg α</b> = sen ÷ cos (altura do ponto T)<br><span class="v" id="cTg"></span><small id="cTgN"></small></div>
+    <div class="tip" id="cTip"></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="metricas"><div class="wrap lab">
+  <div class="panel fig" style="min-height:400px"><svg id="svgM" role="img" aria-label="Triângulo retângulo com a altura relativa à hipotenusa"></svg></div>
+  <div class="panel">
+    <h2>Relações métricas: a altura dentro do triângulo</h2>
+    <p>Do ângulo reto A, trace a altura h até a hipotenusa. Ela cai no ponto D e divide a hipotenusa a em dois pedaços: <b>m</b> (projeção do cateto c) e <b>n</b> (projeção do cateto b).</p>
+    <div class="ctl"><label for="mA">Hipotenusa a <output id="mAOut"></output></label><input id="mA" type="range" min="5" max="25" step="1" value="20"></div>
+    <div class="ctl"><label for="mB">Ângulo em B <output id="mBOut"></output></label><input id="mB" type="range" min="20" max="70" step="0.01" value="53.13"></div>
+    <div class="chips"><button id="m1216">Catetos 12 e 16</button><button id="m345">Catetos 3, 4 e 5</button></div>
+    <div id="mVals" class="ratio" style="display:none"></div>
+    <div id="mChk" class="ratio" style="display:none"></div>
+  </div>
+</div>
+<div class="wrap lab" id="semel" style="margin-top:20px">
+  <div class="panel"><svg id="smSvg" viewBox="0 0 720 360" style="width:100%;height:auto;display:block" role="img" aria-label="Triângulo pequeno saindo do grande, virando, girando e ampliando até coincidir com ele"></svg></div>
+  <div class="panel">
+    <h2>Semelhança: os ângulos coincidem</h2>
+    <p>A altura AD corta o triângulo ABC em dois menores. Escolha um deles e veja ele <mark>encaixar em cima do grande</mark>: o ângulo reto cai no ângulo reto, e os outros dois também coincidem.</p>
+    <div class="chips"><button id="smDBA" aria-pressed="true">Triângulo DBA (esquerda)</button><button id="smDAC" aria-pressed="false">Triângulo DAC (direita)</button></div>
+    <div class="ctl"><label for="smT">Movimento <output id="smOut"></output></label><input id="smT" type="range" min="0" max="100" step="1" value="0"></div>
+    <div class="chips"><button id="smPlay">Animar</button><button id="smBack">Voltar</button></div>
+    <div class="tip" id="smTip"></div>
+    <div class="ratio" id="smRat"></div>
+  </div>
+</div>
+<div class="wrap" style="margin-top:20px"><div class="deriv">
+  <div class="panel">
+    <h3>Pitágoras com figuras, sem conta</h3>
+    <div class="mini" style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px">
+      <svg viewBox="0 0 150 110" role="img" aria-label="Triângulo retângulo com catetos b e c e hipotenusa a">
+        <polygon points="20,95 20,15 130,95" fill="color-mix(in srgb,var(--hi) 75%,var(--card))" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="20" y1="95" x2="20" y2="15" stroke="var(--blue)" stroke-width="4"/><line x1="20" y1="95" x2="130" y2="95" stroke="#1d7a46" stroke-width="4"/>
+        <path d="M20 85 H30 V95" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="12" y="60" text-anchor="end" fill="var(--blue)">b</text><text x="75" y="108" text-anchor="middle" fill="#1d7a46">c</text><text x="82" y="48" fill="var(--coral)">a</text>
+      </svg>
+      <div style="font-size:16px"><b style="color:var(--blue)">b</b> e <b style="color:#1d7a46">c</b> = <b>catetos</b>: os dois lados que formam o ângulo reto (o quadradinho).<br><b style="color:var(--coral)">a</b> = <b>hipotenusa</b>: o lado maior, de frente para o ângulo reto.<br>Os 4 triângulos amarelos são cópias deste.</div>
+    </div>
+    <div class="mini"><svg id="pyth" viewBox="0 0 250 250" role="img" aria-label="Quatro triângulos iguais rearrumados dentro de um quadrado de lado b mais c"></svg></div>
+    <div class="ctl"><label for="pyT">Rearrumar os triângulos <output id="pyOut">arrumação 1</output></label><input id="pyT" type="range" min="0" max="100" step="1" value="0"></div>
+    <div class="chips"><button id="pyPlay">Animar</button><button id="pyBack">Voltar</button></div>
+    <ol class="steps">
+      <li>Pegue 4 cópias do triângulo acima e um quadrado grande cujo lado é <b>b + c</b> (um cateto de cada, emendados). As letras em volta do quadrado mostram onde fica cada pedaço.</li>
+      <li><b>Arrumação 1:</b> um triângulo em cada canto, com a hipotenusa <b>a</b> virada para dentro. O espaço livre no meio é um quadrado com os 4 lados iguais a <b>a</b>, então a área é <span class="eq">a · a = a²</span></li>
+      <li><b>Arrumação 2:</b> os mesmos 4 triângulos, juntos dois a dois pela hipotenusa, viram dois retângulos b × c. O espaço livre agora são dois quadrados: um de lado <b>b</b> (área b · b = b²) e outro de lado <b>c</b> (área c · c = c²). Total: <span class="eq">b² + c²</span></li>
+      <li>O quadrado grande e os triângulos são os mesmos nas duas arrumações, então o espaço livre tem a mesma área: <span class="eq">a² = b² + c²</span></li>
+    </ol>
+    <p class="ex"><b>No desenho:</b> b = 3 e c = 4 quadradinhos. Quadrado do meio: 5 × 5 = 25. Os dois quadrados: 3 × 3 + 4 × 4 = 9 + 16 = 25.</p>
+  </div>
+  <div class="panel">
+    <h3>Recíproco de Pitágoras</h3>
+    <ol class="steps">
+      <li>Vale também ao contrário: se num triângulo o quadrado do maior lado é igual à soma dos quadrados dos outros dois, ele <b>é retângulo</b>.</li>
+      <li>Lados 7, 24 e 25: <span class="eq">7² + 24² = 49 + 576 = 625 = 25²</span> É retângulo.</li>
+      <li>Lados 5, 6 e 8: 25 + 36 = 61, e 8² = 64. Não é retângulo.</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>Diagonal do quadrado: d = a√2</h3>
+    <div class="mini"><svg viewBox="0 0 280 160" role="img" aria-label="Quadrado de lado a com a diagonal d">
+      <rect x="80" y="15" width="125" height="125" fill="color-mix(in srgb,var(--hi) 30%,transparent)" stroke="var(--ink)" stroke-width="2.5"/>
+      <line x1="80" y1="140" x2="205" y2="15" stroke="var(--coral)" stroke-width="3"/>
+      <text x="142" y="157" text-anchor="middle" fill="var(--blue)">a</text>
+      <text x="212" y="82" fill="var(--blue)">a</text>
+      <text x="130" y="70" text-anchor="end" fill="var(--coral)">d</text>
+    </svg></div>
+    <ol class="steps">
+      <li>A diagonal corta o quadrado em dois triângulos retângulos de catetos a e a.</li>
+      <li>Pitágoras: <span class="eq">d² = a² + a² = 2a² → d = a√2</span></li>
+    </ol>
+    <p class="ex"><b>Exemplo:</b> lado 5 cm → diagonal 5√2 ≈ 7,05 cm.</p>
+  </div>
+  <div class="panel">
+    <h3>Altura do triângulo equilátero: h = a√3/2</h3>
+    <div class="mini"><svg viewBox="0 0 280 165" role="img" aria-label="Triângulo equilátero de lado a com a altura h">
+      <polygon points="60,150 220,150 140,12" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="140,150 220,150 140,12" fill="color-mix(in srgb,var(--hi) 45%,transparent)"/>
+      <line x1="140" y1="12" x2="140" y2="150" stroke="var(--coral)" stroke-width="3"/>
+      <text x="132" y="95" text-anchor="end" fill="var(--coral)">h</text>
+      <text x="188" y="78" fill="var(--ink)">a</text>
+      <text x="180" y="163" text-anchor="middle" fill="var(--blue)">a/2</text>
+      <text x="100" y="163" text-anchor="middle" fill="var(--blue)">a/2</text>
+    </svg></div>
+    <ol class="steps">
+      <li>A altura cai no meio da base (o triângulo é simétrico) e divide a base em a/2 e a/2.</li>
+      <li>Pitágoras na metade: <span class="eq">h² + (a/2)² = a² → h² = a² − a²/4 = 3a²/4</span></li>
+      <li>Raiz dos dois lados: <span class="eq">h = a√3 ÷ √4 = a√3/2</span></li>
+    </ol>
+    <p class="ex"><b>Atenção:</b> a/2 é metade da <b>base</b>, não da altura. Com lado 10, a altura é 5√3 ≈ 8,65.</p>
+  </div>
+</div></div></section>
+
+
+
+<section class="band" id="porque"><div class="wrap">
+  <h2>De onde vêm as fórmulas</h2>
+  <p class="intro">Nada aqui precisa ser decorado às cegas. Tudo sai de duas ideias que você já conhece: <mark>triângulos semelhantes</mark> e o <mark>teorema de Pitágoras</mark>.</p>
+  <div class="deriv">
+
+    <div class="panel">
+      <h3>Por que a razão só depende do ângulo</h3>
+      <div class="mini"><svg viewBox="0 0 280 170" role="img" aria-label="Triângulo pequeno dentro de um triângulo grande com o mesmo ângulo">
+        <polygon points="20,150 250,150 250,25" fill="color-mix(in srgb,var(--blue) 12%,transparent)" stroke="var(--blue)" stroke-width="3"/>
+        <polygon points="20,150 125,150 125,93" fill="color-mix(in srgb,var(--hi) 60%,transparent)" stroke="var(--coral)" stroke-width="3"/>
+        <path d="M58 150 A38 38 0 0 0 53.4 132" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <text x="62" y="141" fill="var(--ink)">α</text>
+        <text x="131" y="128" fill="var(--coral)">oposto</text>
+        <text x="256" y="92" fill="var(--blue)" text-anchor="end" transform="translate(-10 0)">k × oposto</text>
+      </svg></div>
+      <ol class="steps">
+        <li>Dois triângulos retângulos com o mesmo ângulo α têm os três ângulos iguais: 90°, α e 90° − α (a soma é sempre 180°).</li>
+        <li>Triângulos com os mesmos ângulos são <b>semelhantes</b>: um é uma ampliação do outro. Todos os lados são multiplicados pelo mesmo número k.</li>
+        <li>Na divisão, o k aparece em cima e embaixo e se cancela:<br><span class="eq eqf"><span class="frac"><span><s class="k">k</s> · oposto</span><span><s class="k">k</s> · hipotenusa</span></span> = <span class="frac"><span>oposto</span><span>hipotenusa</span></span></span></li>
+      </ol>
+      <p class="ex"><b>Consequência:</b> sen α é um número que pertence ao ângulo, não ao triângulo. Por isso existe uma tabela de senos.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Os valores de 45°: metade de um quadrado</h3>
+      <div class="mini"><svg viewBox="0 0 280 170" role="img" aria-label="Quadrado de lado 1 cortado pela diagonal">
+        <rect x="80" y="20" width="125" height="125" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
+        <polygon points="80,145 205,145 205,20" fill="color-mix(in srgb,var(--hi) 60%,transparent)" stroke="var(--ink)" stroke-width="3"/>
+        <text x="142" y="165" text-anchor="middle" fill="var(--blue)">1</text>
+        <text x="214" y="88" fill="var(--coral)">1</text>
+        <text x="132" y="74" text-anchor="end" fill="var(--ink)">√2</text>
+        <text x="104" y="139" fill="var(--ink)">45°</text>
+      </svg></div>
+      <ol class="steps">
+        <li>Corte um quadrado de lado 1 pela diagonal. Sai um triângulo retângulo com dois ângulos de 45°.</li>
+        <li>Pitágoras: <span class="eq">d² = 1² + 1² = 2 → d = √2</span></li>
+        <li>sen 45° = oposto ÷ hipotenusa = 1/√2. Multiplicando em cima e embaixo por √2 (racionalizar): <span class="eq">1/√2 = √2/2 ≈ 0,71</span></li>
+        <li>Os catetos são iguais, então cos 45° = √2/2 e tg 45° = 1 ÷ 1 = 1.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h3>Os valores de 30° e 60°: metade de um triângulo equilátero</h3>
+      <div class="mini"><svg viewBox="0 0 280 170" role="img" aria-label="Triângulo equilátero de lado 2 dividido pela altura">
+        <polygon points="60,155 220,155 140,17" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
+        <polygon points="60,155 140,155 140,17" fill="color-mix(in srgb,var(--hi) 60%,transparent)" stroke="var(--ink)" stroke-width="3"/>
+        <text x="90" y="80" text-anchor="end" fill="var(--ink)">2</text>
+        <text x="100" y="170" text-anchor="middle" fill="var(--blue)">1</text>
+        <text x="148" y="95" fill="var(--coral)">√3</text>
+        <text x="80" y="148" fill="var(--ink)">60°</text>
+        <text x="138" y="76" text-anchor="end" fill="var(--ink)">30°</text>
+      </svg></div>
+      <ol class="steps">
+        <li>Pegue um triângulo equilátero de lado 2. Todos os ângulos medem 60°.</li>
+        <li>A altura corta a base ao meio (1 e 1) e o ângulo de cima ao meio (30° e 30°).</li>
+        <li>Pitágoras na metade: <span class="eq">h² + 1² = 2² → h² = 3 → h = √3</span></li>
+        <li>Agora é só ler as razões nesse triângulo de lados 1, √3 e 2:<br><span class="eq">sen 30° = 1/2 · cos 30° = √3/2 · tg 30° = 1/√3 = √3/3</span><br><span class="eq">sen 60° = √3/2 · cos 60° = 1/2 · tg 60° = √3</span></li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h3>A tangente é seno dividido por cosseno</h3>
+      <ol class="steps">
+        <li>Escreva as duas razões: sen α = O/H e cos α = A/H.</li>
+        <li>Divida uma pela outra. Dividir por uma fração é multiplicar pela inversa:<br><span class="eq">(O/H) ÷ (A/H) = (O/H) · (H/A) = O/A</span></li>
+        <li>O H se cancela e sobra oposto ÷ adjacente, que é a tangente: <span class="eq">tg α = sen α ÷ cos α</span></li>
+      </ol>
+      <p class="ex"><b>Confira:</b> tg 60° = (√3/2) ÷ (1/2) = √3. Bate com a tabela.</p>
+    </div>
+
+    
+
+  </div>
+</div></section>
+<section class="band" id="bizus"><div class="wrap">
+  <h2>Bizus extras</h2>
+  <p class="intro">Não precisa saber isto para começar, mas são atalhos que aparecem muito em prova e ajudam a conferir as contas.</p>
+  <div class="deriv bz">
+    <div class="panel">
+      <h3>Relação fundamental: sen² α + cos² α = 1</h3>
+      <ol class="steps">
+        <li>Pitágoras no triângulo: <span class="eq">O² + A² = H²</span></li>
+        <li>Divida tudo por H²: <span class="eq">O²/H² + A²/H² = 1</span></li>
+        <li>Mas O/H é o seno e A/H é o cosseno. Então: <span class="eq">sen² α + cos² α = 1</span></li>
+      </ol>
+      <p class="ex"><b>Para que serve:</b> sabendo uma razão, você acha a outra sem desenhar. Se sen α = 3/5, então cos² α = 1 − 9/25 = 16/25, e cos α = 4/5.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Ângulos complementares trocam seno e cosseno</h3>
+      <ol class="steps">
+        <li>Os dois ângulos agudos somam 90°. Se um é α, o outro é 90° − α.</li>
+        <li>O cateto que é <b>oposto</b> a α é <b>adjacente</b> ao outro ângulo, e vice-versa. A hipotenusa é a mesma.</li>
+        <li>Então: <span class="eq">sen α = cos (90° − α)</span> e <span class="eq">cos α = sen (90° − α)</span></li>
+      </ol>
+      <p class="ex"><b>Por isso</b> a linha do cosseno na tabela é a do seno de trás para frente: sen 30° = cos 60°, sen 60° = cos 30°.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Que valores seno, cosseno e tangente podem ter</h3>
+      <ol class="steps">
+        <li>A hipotenusa é sempre o maior lado. Um cateto dividido por ela dá menos que 1: <span class="eq">0 &lt; sen α &lt; 1 e 0 &lt; cos α &lt; 1</span></li>
+        <li>Quando α cresce, o oposto cresce e o adjacente diminui: o seno <b>sobe</b> e o cosseno <b>desce</b>. Veja no laboratório.</li>
+        <li>A tangente compara dois catetos, então pode passar de 1: tg α &lt; 1 abaixo de 45°, tg 45° = 1, tg α &gt; 1 acima de 45°.</li>
+      </ol>
+      <p class="ex"><b>Use para conferir:</b> se sua conta deu sen α = 1,4, tem erro. Seno nunca passa de 1.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="exemplos"><div class="wrap"><h2>Exemplos resolvidos</h2><p class="intro">Questões que você já fez. Refaça sem olhar a resolução antiga e depois confira com o gabarito.</p><div class="panel exq"><div class="exrow"><div><span class="exn">Exemplo 1</span><p style="margin:8px 0 0">Determine a área do paralelogramo. A diagonal mede 6 e forma 30° com a base, que mede 8.</p><p class="exh">Refaça no caderno antes de abrir.</p><button class="extg" aria-expanded="false" aria-controls="exemplosg1">Ver gabarito</button></div><div class="exfig"><svg viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="40.0,160.0 240.0,160.0 310.1,85.0 110.1,85.0" fill="#fff3b0" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><line x1="110.1" y1="85.0" x2="240.0" y2="160.0" stroke="#17203a" stroke-width="2" stroke-linecap="round"/><path d="M210.6 143.0 A34 34 0 0 0 206.0 160.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="196.0" y="152.0" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="140.0" y="180.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">8</text><text x="175.0" y="114.5" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">6</text></svg></div></div>
+<div class="exgab" id="exemplosg1" hidden><div class="exrow"><div><ol class="steps"><li>Base = 8. Falta a altura h.</li><li>Baixe a altura a partir da ponta de cima da diagonal: forma um triângulo retângulo em que 6 é a hipotenusa e h é o oposto a 30°.</li><li><span class="eq">sen 30° = h ÷ 6 → 1/2 = h ÷ 6 → h = 3</span></li><li><span class="eq">A = base · altura = 8 · 3 = 24</span></li></ol><div class="exans">Área = 24</div><div class="exw"><b>Atenção:</b> O ângulo de 60° que aparece no outro canto do triângulo está certo (180° − 90° − 30°), mas não precisa dele: com a hipotenusa e o ângulo de 30°, o seno já dá a altura.</div></div><div class="exfig"><svg viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="40.0,160.0 240.0,160.0 310.1,85.0 110.1,85.0" fill="#fff3b0" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><line x1="110.1" y1="85.0" x2="240.0" y2="160.0" stroke="#17203a" stroke-width="2" stroke-linecap="round"/><path d="M210.6 143.0 A34 34 0 0 0 206.0 160.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="196.0" y="152.0" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="140.0" y="180.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">8</text><text x="175.0" y="114.5" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">6</text><line x1="110.1" y1="85.0" x2="110.1" y2="160.0" stroke="#d9432a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M100.1 160.0 L100.1 150.0 L110.1 150.0" fill="none" stroke="#17203a" stroke-width="1.5"/><text x="104.1" y="128.0" fill="#d9432a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">h = 3</text></svg></div></div></div></div><div class="panel exq"><div class="exrow"><div><span class="exn">Exemplo 2</span><p style="margin:8px 0 0">Nos triângulos retângulos PQR e PST, o ponto Q pertence ao segmento PS e o ponto R pertence ao segmento PT. As medidas de PQ, QR e PS são 41 cm, 9 cm e 100 cm. A medida de ST, em centímetros, é:</p><div class="exo"><span>a) 18</span><span>b) 22,5</span><span>c) 26</span><span>d) 30,5</span></div><p class="exh">Refaça no caderno antes de abrir.</p><button class="extg" aria-expanded="false" aria-controls="exemplosg2">Ver gabarito</button></div><div class="exfig"><svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="30.0,170.0 330.0,170.0 330.0,102.5" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><line x1="147.1" y1="143.7" x2="153.0" y2="170.0" stroke="#17203a" stroke-width="2.5" stroke-linecap="round"/><path d="M320.0 170.0 L320.0 160.0 L330.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M137.3 145.9 L139.5 155.6 L149.3 153.4" fill="none" stroke="#17203a" stroke-width="1.5"/><text x="20.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">P</text><text x="153.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Q</text><text x="340.0" y="175.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">S</text><text x="340.0" y="102.5" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">T</text><text x="141.1" y="131.7" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">R</text></svg></div></div>
+<div class="exgab" id="exemplosg2" hidden><div class="exrow"><div><ol class="steps"><li>No triângulo PQR (reto em R), PQ = 41 é a hipotenusa. Pitágoras: <span class="eq">PR = √(41² − 9²) = √(1681 − 81) = √1600 = 40</span></li><li>PQR e PST têm o ângulo P em comum e um ângulo reto: são <b>semelhantes</b>. Em relação ao ângulo P, 9 e ST são os opostos; 40 e 100 são os adjacentes.</li><li><span class="eq">9/40 = ST/100 → ST = 900 ÷ 40 = 22,5 cm</span> (é a tg P nos dois triângulos)</li></ol><div class="exans">22,5 cm (alternativa b)</div><div class="exw"><b>Atenção:</b> O caminho que você fez (achar PT = 102,5 pela semelhança e depois Pitágoras) também está certo e dá 22,5. Só é mais longo: comparar direto os dois catetos evita a conta 102,5².</div></div><div class="exfig"><svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="30.0,170.0 330.0,170.0 330.0,102.5" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><line x1="147.1" y1="143.7" x2="153.0" y2="170.0" stroke="#17203a" stroke-width="2.5" stroke-linecap="round"/><path d="M320.0 170.0 L320.0 160.0 L330.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M137.3 145.9 L139.5 155.6 L149.3 153.4" fill="none" stroke="#17203a" stroke-width="1.5"/><text x="20.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">P</text><text x="153.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Q</text><text x="340.0" y="175.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">S</text><text x="340.0" y="102.5" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">T</text><text x="141.1" y="131.7" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">R</text><polygon points="30.0,170.0 147.1,143.7 153.0,170.0" fill="#fff3b0" stroke="#d9432a" stroke-width="2" stroke-linejoin="round"/><text x="160.0" y="156.8" fill="#d9432a" text-anchor="start" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">9</text><text x="84.5" y="146.8" fill="#d9432a" text-anchor="end" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">40</text><text x="340.0" y="136.2" fill="#2156d4" text-anchor="start" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">ST = 22,5</text><text x="180.0" y="192.0" fill="#2156d4" text-anchor="middle" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">100</text><text x="91.5" y="186.0" fill="#d9432a" text-anchor="middle" font-size="11" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">41 (hipotenusa)</text></svg></div></div></div></div><div class="panel exq"><div class="exrow"><div><span class="exn">Exemplo 3</span><p style="margin:8px 0 0">Sabendo que a soma dos ângulos internos de um triângulo vale 180°, os ângulos BAC e ACB do triângulo ABC valem, respectivamente:</p><div class="exo"><span>a) 45° e 85°</span><span>b) 40° e 70°</span><span>c) 35° e 55°</span><span>d) 50° e 100°</span></div><p class="exh">Refaça no caderno antes de abrir.</p><button class="extg" aria-expanded="false" aria-controls="exemplosg3">Ver gabarito</button></div><div class="exfig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="200.0,40.0 40.0,170.0 360.0,170.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M80.0 170.0 A40 40 0 0 0 71.0 144.8" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M329.0 144.8 A40 40 0 0 0 320.0 170.0" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M182.9 53.9 A22 22 0 0 0 217.1 53.9" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="200.0" y="30.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="28.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="372.0" y="175.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><text x="106.0" y="160.0" fill="#17203a" text-anchor="start" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">50°</text><text x="300.0" y="160.0" fill="#17203a" text-anchor="end" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">220° − 3x</text><text x="200.0" y="80.0" fill="#17203a" text-anchor="middle" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text></svg></div></div>
+<div class="exgab" id="exemplosg3" hidden><div class="exrow"><div><ol class="steps"><li>Some os três ângulos e iguale a 180°: <span class="eq">50 + x + (220 − 3x) = 180</span></li><li>Junte os números e os x: <span class="eq">270 − 2x = 180</span></li><li><span class="eq">−2x = 180 − 270 = −90 → x = 45</span> Então BAC = 45°.</li><li>Não pare no x! Troque x no ângulo C: <span class="eq">ACB = 220 − 3 · 45 = 220 − 135 = 85°</span></li><li>Confira: <span class="eq">50 + 45 + 85 = 180</span> ✓</li></ol><div class="exans">45° e 85° (alternativa a)</div><div class="exw"><b>Atenção:</b> O x é só o ângulo A. A pergunta pede também o ângulo C, que precisa da conta 220 − 3x com x = 45.</div></div><div class="exfig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="200.0,40.0 40.0,170.0 360.0,170.0" fill="#fff3b0" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M80.0 170.0 A40 40 0 0 0 71.0 144.8" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M329.0 144.8 A40 40 0 0 0 320.0 170.0" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M182.9 53.9 A22 22 0 0 0 217.1 53.9" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="200.0" y="30.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="28.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="372.0" y="175.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><text x="106.0" y="160.0" fill="#17203a" text-anchor="start" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">50°</text><text x="300.0" y="160.0" fill="#d9432a" text-anchor="end" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">85°</text><text x="200.0" y="80.0" fill="#d9432a" text-anchor="middle" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text></svg></div></div></div></div></div></section>
+<section class="band" id="teste"><div class="wrap">
+  <h2>Teste rápido</h2>
+  <div id="quiz"></div>
+  <div class="panel next"><p style="margin:0"><b>Entendeu?</b> Hora de praticar com 26 exercícios do fácil ao desafio, incluindo relações métricas e ciclo, com gabarito.</p><a class="btn" href="https://claude.ai/artifact/V7jhsCmVxUin3exXerZShP">Abrir a lista de exercícios</a></div>
+</div></section>
+
+</div><div id="v-ex" class="view" hidden><header class="band top"><div class="wrap"><h1>Exercícios</h1><p class="lead">14 questões para resolver no caderno. Sem gabarito.</p></div></header><section class="band" style="padding-top:8px"><div class="wrap"><div class="xgrid"><div class="panel xq"><div class="xhead"><span class="xn">1</span><span class="xsrc">Exercício dirigido</span></div><p>Um avião, ao decolar, percorre uma trajetória retilínea que forma um ângulo de 30° em relação ao solo. Sabendo que seu deslocamento horizontal é de 1500 m, determine a altura h atingida pelo avião e a distância d. (Considere √3 ≅ 1,7)</p><div class="xfig"><svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" class="fig"><line x1="10.0" y1="170.0" x2="290.0" y2="170.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><polygon points="30.0,170.0 260.0,170.0 260.0,37.2" fill="none" stroke="#17203a" stroke-width="0" stroke-linejoin="round"/><line x1="30.0" y1="170.0" x2="260.0" y2="37.2" stroke="#17203a" stroke-width="2.5" stroke-linecap="round"/><line x1="260.0" y1="170.0" x2="260.0" y2="37.2" stroke="#17203a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M250.0 170.0 L250.0 160.0 L260.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M70.0 170.0 A40 40 0 0 0 64.6 150.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="78.0" y="160.0" fill="#17203a" text-anchor="middle" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><path d="M246 43.209438086386086 l26 -14 l4 4 l-24 16 Z" fill="#d9432a"/><text x="145.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1500 m</text><text x="135.0" y="92.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">d</text><text x="270.0" y="110.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">h</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">2</span><span class="xsrc">Exercício dirigido</span></div><p>Utilizando as razões trigonométricas, determine o perímetro do polígono ABCD.</p><div class="xfig"><svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="117.9,35.0 252.9,35.0 252.9,170.0 40.0,170.0" fill="#dcefe3" stroke="#1d7a46" stroke-width="2.5" stroke-linejoin="round"/><line x1="117.9" y1="35.0" x2="117.9" y2="170.0" stroke="#1d7a46" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="117.9" y1="35.0" x2="252.9" y2="170.0" stroke="#1d7a46" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="8.0" y1="170.0" x2="40.0" y2="170.0" stroke="#1d7a46" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M117.9 160.0 L127.9 160.0 L127.9 170.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M127.9 35.0 L127.9 45.0 L117.9 45.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M242.9 35.0 L242.9 45.0 L252.9 45.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M51.0 150.9 A22 22 0 0 0 18.0 170.0" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M231.7 148.8 A30 30 0 0 0 222.9 170.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="117.9" y="27.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="262.9" y="31.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="260.9" y="184.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><text x="40.0" y="188.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">D</text><text x="117.9" y="188.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">E</text><text x="210.9" y="160.0" fill="#17203a" text-anchor="middle" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text><text x="22.0" y="152.0" fill="#17203a" text-anchor="middle" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">120°</text><text x="52.0" y="95.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">2√3 cm</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">3</span><span class="xsrc">Exercício dirigido</span></div><p>No triângulo retângulo abaixo, temos cos α = 12/13. Calcule sen α e tg α.</p><div class="xfig"><svg viewBox="0 0 320 195" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="50.0,40.0 50.0,165.0 290.0,165.0" fill="none" stroke="#1d7a46" stroke-width="2.5" stroke-linejoin="round"/><path d="M50.0 155.0 L60.0 155.0 L60.0 165.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M254.5 146.5 A40 40 0 0 0 250.0 165.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="232.0" y="155.0" fill="#17203a" text-anchor="middle" font-size="15" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">α</text><text x="38.0" y="108.0" fill="#17203a" text-anchor="end" font-size="15" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">5</text><text x="175.0" y="90.0" fill="#17203a" text-anchor="middle" font-size="15" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">4</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>No triângulo retângulo, determine as medidas x e y indicadas. (Use: sen 65° = 0,91; cos 65° = 0,42 e tg 65° = 2,14)</p><div class="xfig"><svg viewBox="0 0 180 205" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="40.0,175.0 40.0,35.0 105.3,175.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M40.0 165.0 L50.0 165.0 L50.0 175.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M94.3 151.4 A26 26 0 0 0 79.3 175.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="81.3" y="145.0" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">65°</text><text x="30.0" y="108.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text><text x="72.6" y="194.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">y</text><text x="80.6" y="105.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">9</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">5</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Determine no triângulo retângulo ABC as medidas a e c indicadas.</p><div class="xfig"><svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="40.0,40.0 40.0,150.0 230.5,150.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M40.0 140.0 L50.0 140.0 L50.0 150.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M195.9 130.0 A40 40 0 0 0 190.5 150.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="182.5" y="142.0" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="30.0" y="98.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">10</text><text x="135.3" y="170.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">c</text><text x="141.3" y="87.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">a</text><text x="40.0" y="30.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><text x="30.0" y="166.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="240.5" y="155.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">6</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Sabendo que sen 40° = 0,64; cos 40° = 0,77 e tg 40° = 0,84, calcule as medidas x e y indicadas no triângulo retângulo.</p><div class="xfig"><svg viewBox="0 0 200 195" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="40.0,30.0 166.0,30.0 40.0,180.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M50.0 30.0 L50.0 40.0 L40.0 40.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M61.9 154.0 A34 34 0 0 0 40.0 146.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="54.0" y="140.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">40°</text><text x="103.0" y="22.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text><text x="30.0" y="110.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">y</text><text x="110.0" y="112.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">7</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">7</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Considerando o triângulo retângulo ABC, determine as medidas a e b indicadas.</p><div class="xfig"><svg viewBox="0 0 290 200" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="250.0,170.0 40.0,170.0 250.0,48.8" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M240.0 170.0 L240.0 160.0 L250.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M227.5 61.7 A26 26 0 0 0 250.0 74.8" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="238.0" y="82.8" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">60°</text><text x="145.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">12√3</text><text x="258.0" y="112.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b</text><text x="140.0" y="96.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">a</text><text x="260.0" y="175.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="30.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="260.0" y="48.8" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">8</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Em um triângulo retângulo isósceles, cada cateto mede 30 cm. Determine a medida da hipotenusa desse triângulo.</p><div class="xfig"><svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="190.0,170.0 50.0,170.0 190.0,30.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><path d="M180.0 170.0 L180.0 160.0 L190.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M80.0 170.0 A30 30 0 0 0 71.2 148.8" fill="none" stroke="#17203a" stroke-width="1.8"/><path d="M168.8 51.2 A30 30 0 0 0 190.0 60.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="86.0" y="162.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text><text x="182.0" y="74.0" fill="#17203a" text-anchor="end" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text><text x="120.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30 cm</text><text x="198.0" y="104.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30 cm</text><text x="198.0" y="184.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="42.0" y="175.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="198.0" y="30.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">9</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>A diagonal de um quadrado mede 6√2 cm, conforme nos mostra a figura. Nessas condições, qual é o perímetro desse quadrado?</p><div class="xfig"><svg viewBox="0 0 250 180" xmlns="http://www.w3.org/2000/svg" class="fig"><polygon points="60.0,30.0 190.0,30.0 190.0,160.0 60.0,160.0" fill="#fff" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/><line x1="60.0" y1="160.0" x2="190.0" y2="30.0" stroke="#17203a" stroke-width="2" stroke-linecap="round"/><path d="M92.0 160.0 A32 32 0 0 0 82.6 137.4" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="98.0" y="152.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text><text x="118.0" y="90.0" fill="#17203a" text-anchor="end" font-size="13" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">6√2</text><text x="52.0" y="170.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><text x="198.0" y="170.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="198.0" y="26.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><text x="52.0" y="26.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">D</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">10</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Uma pipa é presa a um fio esticado que forma um ângulo de 45° com o solo. O comprimento do fio é 80 m. Determine a altura da pipa em relação ao solo. (Dado √2 = 1,41)</p><div class="xfig"><svg viewBox="0 0 250 190" xmlns="http://www.w3.org/2000/svg" class="fig"><line x1="20.0" y1="170.0" x2="240.0" y2="170.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><line x1="40.0" y1="170.0" x2="170.0" y2="40.0" stroke="#17203a" stroke-width="1.8" stroke-linecap="round"/><path d="M74.0 170.0 A34 34 0 0 0 64.0 146.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="82.0" y="162.0" fill="#17203a" text-anchor="middle" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">45°</text><line x1="170.0" y1="56.0" x2="170.0" y2="170.0" stroke="#17203a" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M160.0 170.0 L160.0 160.0 L170.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><path d="M170 26 l11 14 l-11 18 l-11 -18 Z" fill="#c8e66a" stroke="#17203a" stroke-width="1.5"/><text x="95.0" y="96.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">80 m</text><text x="178.0" y="110.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">11</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Qual é o comprimento da sombra de uma árvore de 5 m de altura quando o sol está 30° acima do horizonte? (Dado √3 = 1,73)</p><div class="xfig"><svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" class="fig"><line x1="15.0" y1="170.0" x2="240.0" y2="170.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><line x1="144.0" y1="170.0" x2="144.0" y2="110.0" stroke="#6b4f2a" stroke-width="6" stroke-linecap="round"/><circle cx="144.0" cy="104.0" r="16.0" fill="#9fd3a8" stroke="#1d7a46" stroke-width="2"/><line x1="40.0" y1="170.0" x2="250.0" y2="48.8" stroke="#e0a100" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><circle cx="250.0" cy="48.8" r="14.0" fill="#ffe15c" stroke="#e0a100" stroke-width="2"/><path d="M72.0 170.0 A32 32 0 0 0 67.7 154.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="78.0" y="164.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="154.0" y="150.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">5 m</text><text x="92.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">s</text><path d="M134.0 170.0 L134.0 160.0 L144.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/><text x="40.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><text x="150.0" y="188.0" fill="#17203a" text-anchor="start" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">12</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Determine a altura do prédio da figura seguinte.</p><div class="xfig"><svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="fig"><rect x="0" y="0" width="300" height="170" fill="#e6f2fb"/><line x1="0.0" y1="170.0" x2="300.0" y2="170.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><rect x="237" y="50.5" width="50" height="119.5" fill="#dfe3ee" stroke="#17203a" stroke-width="2"/><rect x="245" y="58" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="58" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="245" y="78" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="78" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="245" y="98" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="98" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="245" y="118" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="118" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="245" y="138" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="138" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="245" y="158" width="12" height="11" fill="#fff" stroke="#5b6680"/><rect x="266" y="158" width="12" height="11" fill="#fff" stroke="#5b6680"/><line x1="30.0" y1="170.0" x2="237.0" y2="50.5" stroke="#17203a" stroke-width="2" stroke-linecap="round"/><path d="M70.0 170.0 A40 40 0 0 0 64.6 150.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="76.0" y="162.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="134.0" y="190.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">60 m</text><path d="M227.0 170.0 L227.0 160.0 L237.0 160.0" fill="none" stroke="#17203a" stroke-width="1.5"/></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">13</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Para determinar a altura de um edifício, um observador coloca-se a 30 m de distância e assim o observa segundo um ângulo de 30°, conforme mostra a figura. Calcule a altura do edifício medida a partir do solo horizontal. (Dado √3 = 1,73)</p><div class="xfig"><svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" class="fig"><rect x="0" y="0" width="300" height="180" fill="#e6f2fb"/><line x1="0.0" y1="180.0" x2="300.0" y2="180.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><rect x="250" y="38" width="45" height="142" fill="#d9f0c9" stroke="#17203a" stroke-width="2"/><rect x="30" y="168" width="20" height="12" fill="#d9432a"/><circle cx="40.0" cy="154.0" r="5.0" fill="#f2b98a" stroke="#17203a" stroke-width="1.2"/><line x1="40.0" y1="159.0" x2="40.0" y2="168.0" stroke="#17203a" stroke-width="3" stroke-linecap="round"/><line x1="40.0" y1="159.0" x2="250.0" y2="159.0" stroke="#17203a" stroke-width="1.8" stroke-linecap="round"/><line x1="40.0" y1="159.0" x2="250.0" y2="38.0" stroke="#17203a" stroke-width="2" stroke-linecap="round"/><path d="M80.0 159.0 A40 40 0 0 0 74.7 139.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="86.0" y="151.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><line x1="120.0" y1="159.0" x2="120.0" y2="180.0" stroke="#17203a" stroke-width="1.5" stroke-linecap="round"/><text x="126.0" y="174.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">3 m</text><text x="145.0" y="197.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30 m</text></svg></div></div><div class="panel xq"><div class="xhead"><span class="xn">14</span><span class="xsrc">Lista extra · Prof. Domingão</span></div><p>Observe a figura e determine: a) Qual é o comprimento da rampa? b) Qual é a distância do início da rampa ao barranco?</p><div class="xfig"><svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" class="fig"><rect x="160" y="95" width="110" height="75" fill="#d8b89a" stroke="#17203a" stroke-width="2"/><line x1="10.0" y1="170.0" x2="300.0" y2="170.0" stroke="#5b6680" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="170.0" x2="160.0" y2="95.0" stroke="#17203a" stroke-width="3" stroke-linecap="round"/><path d="M70.0 170.0 A40 40 0 0 0 64.6 150.0" fill="none" stroke="#17203a" stroke-width="1.8"/><text x="76.0" y="164.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30°</text><text x="90.0" y="120.0" fill="#17203a" text-anchor="end" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x</text><text x="95.0" y="192.0" fill="#17203a" text-anchor="middle" font-size="14" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">y</text><line x1="30.0" y1="180.0" x2="160.0" y2="180.0" stroke="#17203a" stroke-width="1.2" stroke-linecap="round"/><line x1="282.0" y1="95.0" x2="282.0" y2="170.0" stroke="#17203a" stroke-width="1.2" stroke-linecap="round"/><line x1="276.0" y1="95.0" x2="288.0" y2="95.0" stroke="#17203a" stroke-width="1.2" stroke-linecap="round"/><line x1="276.0" y1="170.0" x2="288.0" y2="170.0" stroke="#17203a" stroke-width="1.2" stroke-linecap="round"/><text x="292.0" y="137.0" fill="#17203a" text-anchor="start" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1,5 m</text><text x="215.0" y="138.0" fill="#17203a" text-anchor="middle" font-size="12" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Barranco</text></svg></div></div></div></div></section></div><div id="v-fo" class="view" hidden><header class="band top"><div class="wrap"><h1>Resumo</h1><p class="lead">As fórmulas que mais caem.</p></div></header><section class="band" style="padding-top:8px"><div class="wrap"><div class="fgrid"><div class="panel fcard"><h3>Razões trigonométricas</h3><div class="frow"><div class="fml">sen α = <span class="frac"><span>cateto oposto</span><span>hipotenusa</span></span></div><div class="fdesc">seno</div></div><div class="frow"><div class="fml">cos α = <span class="frac"><span>cateto adjacente</span><span>hipotenusa</span></span></div><div class="fdesc">cosseno</div></div><div class="frow"><div class="fml">tg α = <span class="frac"><span>cateto oposto</span><span>cateto adjacente</span></span></div><div class="fdesc">tangente</div></div><div class="frow"><div class="fml">tg α = <span class="frac"><span>sen α</span><span>cos α</span></span></div><div class="fdesc">tangente pelo seno e cosseno</div></div></div><div class="panel fcard"><h3>Ângulos notáveis</h3><div class="frow"><div class="fml"><table class="ftab"><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr><tr><td>sen</td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr><tr><td>cos</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr><tr><td>tg</td><td>√3/3</td><td>1</td><td>√3</td></tr></table></div><div class="fdesc"></div></div></div><div class="panel fcard"><h3>Relações</h3><div class="frow"><div class="fml">sen² α + cos² α = 1</div><div class="fdesc">relação fundamental</div></div><div class="frow"><div class="fml">sen α = cos (90° − α)</div><div class="fdesc">ângulos complementares</div></div></div><div class="panel fcard"><h3>Pitágoras</h3><div class="frow"><div class="fml">a² = b² + c²</div><div class="fdesc">a = hipotenusa</div></div><div class="frow"><div class="fml">d = ℓ√2</div><div class="fdesc">diagonal do quadrado</div></div><div class="frow"><div class="fml">h = <span class="frac"><span>ℓ√3</span><span>2</span></span></div><div class="fdesc">altura do equilátero</div></div></div></div></div></section></div><script>
+{
+const $=id=>document.getElementById(id);
+const br=(v,d=2)=>v.toFixed(d).replace('.',',');
+const exact={30:{s:'1/2',c:'√3/2',t:'√3/3'},45:{s:'√2/2',c:'√2/2',t:'1'},60:{s:'√3/2',c:'1/2',t:'√3'}};
+const rad=a=>a*Math.PI/180;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+let lastHip=8;
+
+const svgT=$('svgT');
+function drawT(){
+  const W=svgT.clientWidth,H=svgT.clientHeight;if(!W||!H)return;
+  const a=+$('ang').value,h=+$('hip').value;
+  const adj=h*Math.cos(rad(a)),opp=h*Math.sin(rad(a));
+  const m=W<520?40:58,s=Math.min(W-2*m-80,H-2*m)/10;
+  const x0=(W-80-adj*s)/2,yb=Math.min(H-40,(H+opp*s)/2+10);
+  const A=[x0,yb],C=[x0+adj*s,yb],B=[C[0],yb-opp*s];
+  const r=Math.min(40,adj*s*.35),q=14;
+  const arcEnd=[A[0]+r*Math.cos(rad(a)),A[1]-r*Math.sin(rad(a))];
+  const nx=-Math.sin(rad(a)),ny=-Math.cos(rad(a));
+  const mid=[(A[0]+B[0])/2+nx*22,(A[1]+B[1])/2+ny*22];
+  svgT.innerHTML=`
+  <polygon points="${A} ${C} ${B}" fill="color-mix(in srgb,var(--hi) 35%,transparent)"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
+  <line x1="${C[0]}" y1="${C[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--coral)" stroke-width="7" stroke-linecap="round"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M${C[0]-q} ${C[1]} V${C[1]-q} H${C[0]}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M${A[0]+r} ${A[1]} A${r} ${r} 0 0 0 ${arcEnd}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+  <text x="${adj*s<120?A[0]-12:A[0]+r+8}" y="${A[1]-8}" fill="var(--ink)"${adj*s<120?' text-anchor="end"':''}>α = ${a}°</text>
+  <text x="${(A[0]+C[0])/2}" y="${yb+30}" text-anchor="middle" fill="var(--blue)">adjacente ${br(adj,1)}</text>
+  <text x="${C[0]+12}" y="${(C[1]+B[1])/2}" fill="var(--coral)" dominant-baseline="middle"${C[0]+120>W?` text-anchor="end" transform="translate(-24 0)"`:''}>oposto ${br(opp,1)}</text>
+  <text x="${mid[0]}" y="${mid[1]}" text-anchor="end" fill="var(--ink)">hipotenusa ${br(h,1)}</text>`;
+}
+function updT(){
+  const a=+$('ang').value,h=+$('hip').value;
+  const adj=h*Math.cos(rad(a)),opp=h*Math.sin(rad(a));
+  $('angOut').textContent=a+'°';$('hipOut').textContent=br(h,1);
+  $('rSen').textContent=`${br(opp,2)} ÷ ${br(h,2)} = ${br(opp/h,3)}`;
+  $('rCos').textContent=`${br(adj,2)} ÷ ${br(h,2)} = ${br(adj/h,3)}`;
+  $('rTg').textContent=`${br(opp,2)} ÷ ${br(adj,2)} = ${br(opp/adj,3)}`;
+  const e=exact[a];
+  $('sSen').textContent=e?`valor exato: ${e.s}`:'';$('sCos').textContent=e?`valor exato: ${e.c}`:'';$('sTg').textContent=e?`valor exato: ${e.t}`:'';
+  $('tip').textContent=h!==lastHip?'Viu? Os lados mudaram, mas sen, cos e tg continuam os mesmos. Só o ângulo muda as razões.':'Mexa só no tamanho: os lados mudam, mas sen, cos e tg ficam iguais.';
+  drawT();
+}
+$('ang').addEventListener('input',()=>{lastHip=+$('hip').value;updT()});
+$('hip').addEventListener('input',updT);
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{$('ang').value=b.dataset.a;lastHip=+$('hip').value;updT()}));
+const roT=new ResizeObserver(drawT);roT.observe(svgT);
+
+
+
+const Q=[
+ {q:'1. Num triângulo retângulo, a hipotenusa mede 10 e o cateto oposto a α mede 6. Quanto vale sen α?',o:['0,6','0,8','1,67'],c:0,e:'sen = oposto ÷ hipotenusa = 6 ÷ 10 = 0,6.'},
+ {q:'2. Você sabe o cateto adjacente e quer o oposto. Qual razão usa?',o:['seno','cosseno','tangente'],c:2,e:'A tangente é a única que liga oposto e adjacente.'},
+ {q:'3. Uma rampa de 10 m forma 30° com o chão. Qual a altura dela?',o:['5 m','8,66 m','10 m'],c:0,e:'altura = 10 × sen 30° = 10 × 1/2 = 5 m.'},
+ {q:'4. Se o triângulo dobrar de tamanho e o ângulo continuar o mesmo, o seno…',o:['dobra','fica igual','cai pela metade'],c:1,e:'As razões dependem só do ângulo. Os dois lados dobram e a divisão dá o mesmo valor.'}
+];
+$('quiz').innerHTML=Q.map((x,i)=>`<div class="panel q" data-i="${i}"><p style="margin:0"><b>${x.q}</b></p><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+document.querySelectorAll('.q').forEach(box=>{
+  const x=Q[+box.dataset.i];
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const ok=+b.dataset.j===x.c;
+    box.querySelectorAll('button').forEach(o=>o.classList.remove('right','wrong'));
+    b.classList.add(ok?'right':'wrong');
+    box.querySelector('.fb').textContent=(ok?'Isso! ':'Ainda não. ')+(ok?x.e:'Tente de novo: marque o lado que você tem e o que você quer.');
+  }));
+});
+
+updT();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(v,d=2)=>{if(Math.abs(v)<0.005)v=0;return(+v.toFixed(d)).toString().replace('.',',').replace('-','−')};
+
+const svgC=$('svgC');
+function drawC(){
+  const W=svgC.clientWidth,H=svgC.clientHeight;if(!W||!H)return;
+  const a=+$('cAng').value,r=+$('cRad').value,t=a*Math.PI/180;
+  let s=Math.sin(t),c=Math.cos(t);if(Math.abs(s)<1e-9)s=0;if(Math.abs(c)<1e-9)c=0;
+  const nw=W<520,cx=nw?W/2-14:W/2-30,cy=H/2,maxR=Math.min(W-(nw?70:120),H)/2-30,R=maxR*(0.84+0.16*(r-1)/3);
+  const px=cx+R*c,py=cy-R*s,op=r*s,ad=r*c,xt=cx+R,G='#1d7a46';
+  const ar=22,big=a>180?1:0,arc=(a>0&&a<360)?`<path d="M${cx+ar} ${cy} A${ar} ${ar} 0 ${big} 0 ${(cx+ar*c).toFixed(1)} ${(cy-ar*s).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'';
+  const sq=(Math.abs(s)>0.1&&Math.abs(c)>0.1)?`<path d="M${px+(c>0?-9:9)} ${cy} V${cy-(s>0?9:-9)} H${px}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`:'';
+  const T=(x,y,str,col,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}" fill="${col}">${str}</text>`;
+  const roomR=W-xt>120;
+  let tg='';
+  if(c!==0){
+    const tv=s/c,raw=cy-R*tv,ty=Math.max(10,Math.min(H-10,raw)),cut=ty!==raw;
+    tg=`<line x1="${cx}" y1="${cy}" x2="${xt}" y2="${ty}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <line x1="${xt}" y1="${cy}" x2="${xt}" y2="${ty}" stroke="${G}" stroke-width="6" stroke-linecap="round"/>
+    ${cut?'':`<circle cx="${xt}" cy="${ty}" r="6" fill="${G}"/>`}
+    ${T(roomR?xt+12:xt-12,Math.max(24,Math.min(H-14,ty+(tv>=0?-8:18))),(cut?'tg ≈ ':'T: tg = ')+f(tv),G,roomR?'start':'end')}`;
+  }else tg=T(roomR?xt+10:xt-10,cy-R-10,'tg não existe',G,roomR?'start':'end');
+  svgC.innerHTML=`
+  <line x1="12" y1="${cy}" x2="${W-12}" y2="${cy}" stroke="var(--blue)" stroke-width="1.6"/>
+  <line x1="${cx}" y1="12" x2="${cx}" y2="${H-12}" stroke="var(--coral)" stroke-width="1.6"/>
+  <line x1="${xt}" y1="12" x2="${xt}" y2="${H-12}" stroke="${G}" stroke-width="1.6"/>
+  ${T(cx-8,22,nw?'eixo sen':'eixo dos senos','var(--coral)','end')}
+  ${T(W-14,cy-10,nw?'eixo cos':'eixo dos cossenos','var(--blue)','end')}
+  ${T(roomR?xt+8:xt-8,H-16,nw?'eixo tg':'eixo das tangentes',G,roomR?'start':'end')}
+  ${T(xt+(roomR?-14:14),cy+20,'0°','var(--mut)')}${T(cx+22,22,'90°','var(--mut)','start')}${T(cx-R-16,cy+20,'180°','var(--mut)')}${T(cx+26,cy+R+20,'270°','var(--mut)','start')}
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--mut)" stroke-width="2"/>
+  <polygon points="${cx},${cy} ${px},${cy} ${px},${py}" fill="color-mix(in srgb,var(--hi) 45%,transparent)"/>
+  ${tg}${arc}${sq}
+  <line x1="${px}" y1="${py}" x2="${cx}" y2="${py}" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${py}" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  <line x1="${cx}" y1="${cy}" x2="${px}" y2="${cy}" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="${px}" cy="${py}" r="7" fill="var(--ink)"/>
+  ${T(px+(c>=0?12:-12),py+(s>=0?-10:20),'P','var(--ink)',c>=0?'start':'end')}
+  ${Math.abs(s)>0.1?T(px+(c>=0?-12:12),(cy+py)/2+5,(nw?'sen ':'sen = ')+f(s),'var(--coral)',c>=0?'end':'start'):''}
+  ${Math.abs(c)>0.1?T((cx+px)/2,cy+(s>=0?24:-12),(nw?'cos ':'cos = ')+f(c),'var(--blue)'):''}`;
+}
+function updC(){
+  const a=+$('cAng').value,r=+$('cRad').value,t=a*Math.PI/180;
+  let s=Math.sin(t),c=Math.cos(t);if(Math.abs(s)<1e-9)s=0;if(Math.abs(c)<1e-9)c=0;
+  $('cAngOut').textContent=a+'°';$('cRadOut').textContent=f(r,1);
+  $('cSen').textContent=`${f(r*s)} ÷ ${f(r,1)} = ${f(s)}`;
+  $('cCos').textContent=`${f(r*c)} ÷ ${f(r,1)} = ${f(c)}`;
+  $('cTg').textContent=c===0?'não existe (cos = 0)':`${f(s)} ÷ ${f(c)} = ${f(s/c)}`;
+  $('cTgN').textContent=c===0?'o prolongamento do raio fica paralelo à reta das tangentes e nunca a encontra':(s/c>0?'T acima do eixo: positiva':s/c<0?'T abaixo do eixo: negativa':'T no eixo: tangente 0');
+  $('cSenN').textContent=s>0?'oposto acima do eixo: positivo':s<0?'oposto abaixo do eixo: negativo':'P no eixo horizontal: oposto 0';
+  $('cCosN').textContent=c>0?'adjacente à direita: positivo':c<0?'adjacente à esquerda: negativo':'P no eixo vertical: adjacente 0';
+  let q;
+  if(a===0||a===360)q='P no eixo, à direita: sen = 0 e cos = 1.';
+  else if(a===90)q='P no topo: o oposto é o raio inteiro, sen = 1 e cos = 0.';
+  else if(a===180)q='P no eixo, à esquerda: sen = 0 e cos = −1.';
+  else if(a===270)q='P embaixo: sen = −1 e cos = 0.';
+  else{const n=a<90?1:a<180?2:a<270?3:4,ref=[a,180-a,a-180,360-a][n-1];
+    q=`${n}º quadrante. É o triângulo de ${ref}° virado: sen ${a}° = ${s<0?'−':''}sen ${ref}° e cos ${a}° = ${c<0?'−':''}cos ${ref}°.`}
+  $('cTip').textContent=q;drawC();
+}
+$('cAng').addEventListener('input',updC);$('cRad').addEventListener('input',updC);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('cAng').value=b.dataset.c;updC()}));
+const roC=new ResizeObserver(drawC);roC.observe(svgC);
+
+const svgM=$('svgM');
+function vals(){const a=+$('mA').value,B=+$('mB').value*Math.PI/180,c=a*Math.cos(B),b=a*Math.sin(B);return{a,b,c,m:c*c/a,n:b*b/a,h:b*c/a}}
+function drawM(){
+  const W=svgM.clientWidth,H=svgM.clientHeight;if(!W||!H)return;
+  const v=vals(),mx=30,s=Math.min((W-2*mx)/v.a,(H-110)/(v.a/2));
+  const x0=(W-v.a*s)/2,yb=H/2+v.a*s/4+10;
+  const B=[x0,yb],C=[x0+v.a*s,yb],D=[x0+v.m*s,yb],A=[D[0],yb-v.h*s];
+  const T=(x,y,str,col,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}" fill="${col}">${str}</text>`;
+  const k=10,ux=(B[0]-A[0]),uy=(B[1]-A[1]),ul=Math.hypot(ux,uy),wx=(C[0]-A[0]),wy=(C[1]-A[1]),wl=Math.hypot(wx,wy);
+  const p1=[A[0]+ux/ul*k,A[1]+uy/ul*k],p3=[A[0]+wx/wl*k,A[1]+wy/wl*k],p2=[p1[0]+wx/wl*k,p1[1]+wy/wl*k];
+  svgM.innerHTML=`
+  <polygon points="${B} ${D} ${A}" fill="color-mix(in srgb,var(--blue) 14%,transparent)"/>
+  <polygon points="${D} ${C} ${A}" fill="color-mix(in srgb,var(--coral) 14%,transparent)"/>
+  <line x1="${B[0]}" y1="${yb}" x2="${C[0]}" y2="${yb}" stroke="var(--ink)" stroke-width="3"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M${D[0]+10} ${yb} V${yb-10} H${D[0]}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]} L${p3[0]} ${p3[1]}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  ${T(A[0],A[1]-12,'A','var(--ink)')}${T(B[0]-10,yb+5,'B','var(--ink)','end')}${T(C[0]+10,yb+5,'C','var(--ink)','start')}${T(D[0],yb+22,'D','var(--ink)')}
+  ${T((A[0]+B[0])/2-10,(A[1]+B[1])/2,'c = '+f(v.c,1),'var(--blue)','end')}
+  ${T((A[0]+C[0])/2+10,(A[1]+C[1])/2,'b = '+f(v.b,1),'var(--coral)','start')}
+  ${T(D[0]+8,(A[1]+yb)/2,'h = '+f(v.h,1),'var(--ink)','start')}
+  ${T((B[0]+D[0])/2,yb-10,'m = '+f(v.m,1),'var(--blue)')}
+  ${T((D[0]+C[0])/2,yb-10,'n = '+f(v.n,1),'var(--coral)')}
+  <line x1="${B[0]}" y1="${yb+40}" x2="${C[0]}" y2="${yb+40}" stroke="var(--mut)" stroke-width="1.5"/>
+  ${T((B[0]+C[0])/2,yb+60,'a = m + n = '+f(v.a,1),'var(--ink)')}`;
+}
+function updM(){
+  const v=vals();$('mAOut').textContent=v.a;$('mBOut').textContent=f(+$('mB').value,1)+'°';
+  $('mVals').innerHTML=`<b>Medidas</b><br>b = ${f(v.b)} · c = ${f(v.c)} · h = ${f(v.h)}<br>m = ${f(v.m)} · n = ${f(v.n)} · m + n = ${f(v.m+v.n)}`;
+  const L=[['(1) b² = a · n',v.b*v.b,v.a*v.n],['(2) c² = a · m',v.c*v.c,v.a*v.m],['(3) h² = m · n',v.h*v.h,v.m*v.n],['(4) b · c = a · h',v.b*v.c,v.a*v.h],['Pitágoras: b² + c² = a²',v.b*v.b+v.c*v.c,v.a*v.a]];
+  $('mChk').innerHTML='<b>Conferindo as relações</b><br>'+L.map(([n,x,y])=>`${n}: ${f(x,1)} = ${f(y,1)} ✓`).join('<br>');
+  drawM();
+}
+$('mA').addEventListener('input',updM);$('mB').addEventListener('input',updM);
+$('m1216').addEventListener('click',()=>{$('mA').value=20;$('mB').value=(Math.acos(12/20)*180/Math.PI).toFixed(2);updM()});
+$('m345').addEventListener('click',()=>{$('mA').value=5;$('mB').value=(Math.acos(3/5)*180/Math.PI).toFixed(2);updM()});
+const roM=new ResizeObserver(drawM);roM.observe(svgM);
+
+
+updC();updM();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const u=30,b=3,c=4,S=b+c,o=20;
+const X=v=>o+v*u;
+const tris=[
+ {p:[[0,0],[b,0],[0,c]],d:[0,b]},
+ {p:[[S,0],[S,b],[b,0]],d:[0,0]},
+ {p:[[S,S],[S-b,S],[S,b]],d:[-c,0]},
+ {p:[[0,S],[0,S-b],[S-b,S]],d:[b,-c]}
+];
+function draw(k){
+  const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  let g=`<rect x="${o}" y="${o}" width="${S*u}" height="${S*u}" fill="color-mix(in srgb,var(--blue) 22%,var(--card))" stroke="var(--ink)" stroke-width="2.5"/>`;
+  for(let i=0;i<=S;i++)g+=`<line x1="${X(i)}" y1="${o}" x2="${X(i)}" y2="${X(S)}" stroke="var(--line)" stroke-width="1"/><line x1="${o}" y1="${X(i)}" x2="${X(S)}" y2="${X(i)}" stroke="var(--line)" stroke-width="1"/>`;
+  tris.forEach(t=>{const dx=t.d[0]*e,dy=t.d[1]*e;g+=`<polygon points="${t.p.map(([x,y])=>X(x+dx)+','+X(y+dy)).join(' ')}" fill="color-mix(in srgb,var(--hi) 75%,var(--card))" stroke="var(--coral)" stroke-width="2" stroke-linejoin="round"/>`});
+  const T=(x,y,t,op)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="var(--blue)" style="font-size:22px;opacity:${op}">${t}</text>`;
+  g+=T(X(S/2),X(S/2)+8,'a²',Math.max(0,1-k*3));
+  {const ia=Math.max(0,1-k*4),V=[[b,0],[S,b],[S-b,S],[0,S-b]],cx=S/2,cy=S/2;
+   if(ia>0)V.forEach((p,i)=>{const q=V[(i+1)%4],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy);g+=`<text x="${X(mx-dx/l*.45)}" y="${X(my-dy/l*.45)+6}" text-anchor="middle" fill="var(--coral)" style="font-size:18px;opacity:${ia}">a</text>`});}
+  g+=T(X(b/2),X(b/2)+8,'b²',Math.max(0,k*3-2))+T(X(b+c/2),X(b+c/2)+8,'c²',Math.max(0,k*3-2));
+  g+=`<text x="${X(b/2)}" y="14" text-anchor="middle" fill="var(--ink)">${k<.5?'b':'b'}</text><text x="${X(b+c/2)}" y="14" text-anchor="middle" fill="var(--ink)">c</text><text x="${X(S)+10}" y="${X(b/2)+5}" fill="var(--ink)">b</text><text x="${X(S)+10}" y="${X(b+c/2)+5}" fill="var(--ink)">c</text>`;
+  $('pyth').innerHTML=g;
+  $('pyOut').textContent=k===0?'arrumação 1':k===1?'arrumação 2':'mudando…';
+}
+let tm=null;const sl=$('pyT');
+sl.addEventListener('input',()=>{clearInterval(tm);draw(+sl.value/100)});
+$('pyPlay').addEventListener('click',()=>{clearInterval(tm);if(+sl.value>=100)sl.value=0;tm=setInterval(()=>{sl.value=Math.min(100,+sl.value+2);draw(+sl.value/100);if(+sl.value>=100)clearInterval(tm)},25)});
+$('pyBack').addEventListener('click',()=>{clearInterval(tm);sl.value=0;draw(0)});
+draw(0);
+}
+</script><script>
+{
+const $=id=>document.getElementById(id);
+const BL='var(--blue)',CO='var(--coral)',IN='var(--ink)';
+const B=[60,320],C=[400,320],angB=Math.atan2(4,3),cc=340*Math.cos(angB);
+const A=[B[0]+cc*Math.cos(angB),B[1]-cc*Math.sin(angB)],D=[A[0],320];
+const modes={
+ DBA:{src:[D,B,A],tgt:[A,B,C],types:['r','b','c'],names:['D','B','A'],ghost:[D,B,A],
+   rat:'<b>ABC ~ DBA</b>: hipotenusa com hipotenusa, e cada cateto com o lado de frente para o mesmo ângulo:',fr:[['a','c'],['b','h'],['c','m']]},
+ DAC:{src:[D,C,A],tgt:[A,C,B],types:['r','c','b'],names:['D','C','A'],ghost:[D,C,A],
+   rat:'<b>ABC ~ DAC</b>: hipotenusa com hipotenusa, e cada cateto com o lado de frente para o mesmo ângulo:',fr:[['a','b'],['b','n'],['c','h']]}
+};
+let mode='DBA';
+const cen=P=>[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const conj=a=>[a[0],-a[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+function setup(){
+  const m=modes[mode],c0=cen(m.src),c1=cen(m.tgt);
+  const k=cdiv(sub(m.tgt[0],m.tgt[1]),conj(sub(m.src[0],m.src[1])));
+  m.s=Math.hypot(...k);m.th=Math.atan2(k[1],k[0]);m.c0=c0;m.c1=c1;m.cs=mode==='DBA'?[560,170]:[540,178];
+}
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2,cl=x=>Math.max(0,Math.min(1,x));
+function place(m,t){
+  const N=5,pp=i=>ease(cl(t*N-i)),p1=pp(0),p2=pp(1),p3=pp(2),p4=pp(3),p5=pp(4);
+  const fy=Math.cos(Math.PI*p2),th=m.th*p3,rot=[Math.cos(th),Math.sin(th)];
+  const Lf=q=>{const l=sub(q,m.c0);return cm(rot,[l[0],l[1]*fy])};
+  let pts;
+  if(p4===0){const c=[m.c0[0]+(m.cs[0]-m.c0[0])*p1,m.c0[1]+(m.cs[1]-m.c0[1])*p1];pts=m.src.map(q=>add(Lf(q),c))}
+  else{
+    const v=m.src[1],T1=m.tgt[1],Lv=Lf(v),inside=sub(T1,Lv),c=[m.cs[0]+(inside[0]-m.cs[0])*p4,m.cs[1]+(inside[1]-m.cs[1])*p4];
+    if(p5===0)pts=m.src.map(q=>add(Lf(q),c));
+    else{const sc=1+(m.s-1)*p5;pts=m.src.map(q=>add(T1,[(Lf(q)[0]-Lv[0])*sc,(Lf(q)[1]-Lv[1])*sc]))}
+  }
+  const sc=p5>0?1+(m.s-1)*p5:1;
+  return{pts,sc,ph:t===0?0:t<.2?1:t<.4?2:t<.6?3:t<.8?4:t<1?5:6};
+}
+function mark(V,U,W,type,r){
+  const u=sub(U,V),w=sub(W,V),lu=Math.hypot(...u),lw=Math.hypot(...w),uu=[u[0]/lu,u[1]/lw*0+u[1]/lu],ww=[w[0]/lw,w[1]/lw];
+  if(type==='r'){const q=r*.45;return `<path d="M${V[0]+uu[0]*q} ${V[1]+uu[1]*q} L${V[0]+(uu[0]+ww[0])*q} ${V[1]+(uu[1]+ww[1])*q} L${V[0]+ww[0]*q} ${V[1]+ww[1]*q}" fill="none" stroke="${IN}" stroke-width="2"/>`}
+  const sw=(uu[0]*ww[1]-uu[1]*ww[0])>0?1:0,col=type==='b'?BL:CO;
+  const arc=rr=>`<path d="M${V[0]+uu[0]*rr} ${V[1]+uu[1]*rr} A${rr} ${rr} 0 0 ${sw} ${V[0]+ww[0]*rr} ${V[1]+ww[1]*rr}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  return type==='b'?arc(r):arc(r)+arc(r+7);
+}
+const tx=(x,y,t,c=IN,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" style="font-size:19px">${t}</text>`;
+function draw(t){
+  const m=modes[mode],pl=place(m,t),R=34;
+  let g=`<polygon points="${B} ${C} ${A}" fill="var(--card)" stroke="${IN}" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="${IN}" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+  if(t>0)g+=`<polygon points="${m.ghost.join(' ')}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  g+=mark(A,B,C,'r',R)+mark(B,C,A,'b',R)+mark(C,A,B,'c',R);
+  g+=tx(A[0],A[1]-12,'A')+tx(B[0]-14,B[1]+6,'B',IN,'end')+tx(C[0]+14,C[1]+6,'C',IN,'start')+tx(D[0],D[1]+24,'D');
+  g+=tx((B[0]+C[0])/2+60,350,'a')+tx((A[0]+C[0])/2+12,(A[1]+C[1])/2-8,'b',IN,'start')+tx((A[0]+B[0])/2-12,(A[1]+B[1])/2-8,'c',IN,'end');
+  if(t===0)g+=tx((B[0]+D[0])/2,312,'m',BL)+tx((D[0]+C[0])/2,312,'n',CO)+tx(D[0]+8,(A[1]+D[1])/2+30,'h',IN,'start');
+  const P=pl.pts,rr=R/m.s*pl.sc;
+  g+=`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="color-mix(in srgb,var(--hi) ${t===1?45:70}%,transparent)" stroke="${CO}" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=mark(P[0],P[1],P[2],m.types[0],rr)+mark(P[1],P[2],P[0],m.types[1],rr)+mark(P[2],P[0],P[1],m.types[2],rr);
+  if(t>0&&t<1)P.forEach((q,i)=>{if(i===1&&t>=.75)return;const c=cen(P),d=sub(q,c),l=Math.hypot(...d)||1;g+=tx(q[0]+d[0]/l*20,q[1]+d[1]/l*20+6,m.names[i],CO)});
+  $('smSvg').innerHTML=g;
+  const msg=['Os três ângulos de cada triângulo estão marcados: <b>ângulo reto</b> (quadradinho), <b style="color:var(--blue)">azul</b> = mesmo tamanho do ângulo B, <b style="color:var(--coral)">vermelho</b> = mesmo tamanho do ângulo C.','1. Separar o triângulo pequeno do grande.','2. Virar, como uma folha de papel: o pequeno está espelhado em relação ao grande.','3. Girar até o ângulo reto ficar em cima, como o ângulo A.','4. Encaixar no canto: o ângulo '+(mode==='DBA'?'B':'C')+' do pequeno cai em cima do ângulo '+(mode==='DBA'?'B':'C')+' do grande. Ele <b>cabe dentro</b>, com o lado de fora paralelo ao do grande.','5. Ampliar a partir desse canto: o tamanho muda (proporção k), mas os ângulos continuam os mesmos.','Encaixou! Ângulo reto em cima do ângulo reto, azul em cima do azul, vermelho em cima do vermelho. Mesmos ângulos, só muda a proporção = triângulos semelhantes.'];
+  $('smTip').innerHTML=msg[pl.ph];
+  $('smOut').textContent=['início','separando','virando','girando','no canto','ampliando','coincidiu'][pl.ph];
+  const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  $('smRat').innerHTML=t===1?`${m.rat}<br><span class="eq eqf" style="margin-top:8px">${m.fr.map(f=>F(...f)).join(' = ')} = k</span><small>k = quanto o pequeno foi ampliado (≈ ${f(m.s)} neste desenho). Multiplicando cruzado saem as relações: ${mode==='DBA'?'a/c = c/m dá c² = a · m e a/c = b/h dá b · c = a · h':'a/b = b/n dá b² = a · n e a/b = c/h dá b · c = a · h'}.</small>`:'<small>As razões entre os lados aparecem quando o triângulo encaixar.</small>';
+}
+const f=v=>v.toFixed(2).replace('.',',');
+let tm=null;const sl=$('smT');
+const go=()=>draw(+sl.value/100);
+sl.addEventListener('input',()=>{clearInterval(tm);go()});
+$('smPlay').addEventListener('click',()=>{clearInterval(tm);if(+sl.value>=100)sl.value=0;let hold=0;tm=setInterval(()=>{if(+sl.value===80&&hold<40){hold++;return}sl.value=Math.min(100,+sl.value+1);go();if(+sl.value>=100)clearInterval(tm)},35)});
+$('smBack').addEventListener('click',()=>{clearInterval(tm);sl.value=0;go()});
+['DBA','DAC'].forEach(k=>$('sm'+k).addEventListener('click',()=>{mode=k;$('smDBA').setAttribute('aria-pressed',k==='DBA');$('smDAC').setAttribute('aria-pressed',k==='DAC');clearInterval(tm);sl.value=0;setup();go()}));
+setup();go();
+}
+</script><script>
+{document.querySelectorAll('button.extg').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Esconder gabarito':'Ver gabarito';document.getElementById(b.getAttribute('aria-controls')).hidden=!on}));}
+</script><script>
+{
+const V={conteudo:'v-co',exercicios:'v-ex',formulas:'v-fo'};
+let cur='';
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const v=h==='exercicios'?'v-ex':h==='formulas'?'v-fo':'v-co';
+  ['v-co','v-ex','v-fo'].forEach(id=>{document.getElementById(id).hidden=id!==v});
+  document.querySelectorAll('.tbl a[data-v]').forEach(a=>a.classList.toggle('on',(a.dataset.v==='trig'&&v==='v-co')||(a.dataset.v==='ex'&&v==='v-ex')||(a.dataset.v==='fo'&&v==='v-fo')));
+  if(v!==cur){if(v==='v-co'&&h&&h!=='conteudo'){const el=document.getElementById(h);if(el){el.scrollIntoView();cur=v;return}}window.scrollTo(0,0)}
+  else if(v==='v-co'&&h&&h!=='conteudo'){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+  cur=v;window.dispatchEvent(new Event('resize'));
+}
+window.addEventListener('hashchange',route);route();
+}
+</script></body>
+</html>
